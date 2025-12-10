@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+textblob
+scikit-learn
+numpy
+bertopic
+pydantic
+httpx
+pytest
+requests
+openai
+python-dotenv
+sqlalchemy

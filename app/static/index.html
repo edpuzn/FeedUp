@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FeedUp - Intelligent E-commerce</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        .hero-section {
+            background: linear-gradient(135deg, #4f46e5 0%, #2563eb 100%);
+            color: white;
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-shape {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+    </style>
+</head>
+
+<body class="bg-light">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top"
+        style="background: rgba(37, 99, 235, 0.95); backdrop-filter: blur(10px);">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">FeedUp</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link text-white" href="/static/store.html">Shop</a></li>
+                    <li class="nav-item"><a class="nav-link text-white opt-70" href="#">About AI</a></li>
+                </ul>
+                <a href="/static/store.html" class="btn btn-light rounded-pill ms-3 px-4 fw-bold text-primary">Browse
+                    Store</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section text-center mb-5">
+        <div class="hero-shape" style="width: 300px; height: 300px; top: -50px; left: -50px;"></div>
+        <div class="hero-shape" style="width: 200px; height: 200px; bottom: 50px; right: 50px;"></div>
+
+        <div class="container position-relative z-index-1">
+            <div
+                class="d-inline-block border border-white border-opacity-25 rounded-pill px-3 py-1 mb-4 text-white-50 small">
+                🚀 Powered by DeepSeek LLM
+            </div>
+            <h1 class="display-3 fw-bold mb-4">Shopping, <br>Reimagined with AI.</h1>
+            <p class="lead mb-5 opacity-75 mx-auto" style="max-width: 600px;">
+                FeedUp uses advanced AI to analyze thousands of reviews instantly, giving you reliability scores, risk
+                warnings, and concise summaries before you buy.
+            </p>
+            <div class="d-flex justify-content-center gap-3">
+                <a href="/static/store.html"
+                    class="btn btn-light btn-lg rounded-pill px-5 fw-bold text-primary shadow-lg">Start Shopping</a>
+                <a href="#features" class="btn btn-outline-light btn-lg rounded-pill px-5 fw-bold">Learn More</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Features Section -->
+    <section id="features" class="container py-5">
+        <div class="row g-4 text-center">
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm p-4 hover-card">
+                    <div class="icon-circle bg-primary-subtle text-primary mx-auto mb-3 fs-3">🧠</div>
+                    <h3 class="h5 fw-bold">Deep Review Analysis</h3>
+                    <p class="text-muted">Our AI reads every review so you don't have to. Get instant summaries of what
+                        users really think.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm p-4 hover-card">
+                    <div class="icon-circle bg-danger-subtle text-danger mx-auto mb-3 fs-3">⚠️</div>
+                    <h3 class="h5 fw-bold">Anomaly Detection</h3>
+                    <p class="text-muted">Spot fake reviews and coordinated spam attacks before they fool you. We flag
+                        suspicious activity.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm p-4 hover-card">
+                    <div class="icon-circle bg-success-subtle text-success mx-auto mb-3 fs-3">🛡️</div>
+                    <h3 class="h5 fw-bold">Risk Scoring</h3>
+                    <p class="text-muted">Buy with confidence. Every product gets a calculated reliability score based
+                        on data.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="text-center py-5 text-muted small">
+        &copy; 2025 FeedUp Intelligence. Built with FastAPI & DeepSeek.
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

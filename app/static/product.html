@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body class="bg-light">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-5 shadow-sm gradient-bg">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">FeedUp</a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto me-3">
+                    <li class="nav-item"><a class="nav-link text-white" href="/">Home</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="/static/store.html">Shop</a></li>
+                </ul>
+            </div>
+            <a href="/static/store.html" class="btn btn-sm btn-outline-light rounded-pill">Back to Store</a>
+        </div>
+    </nav>
+
+    <div class="container mb-5">
+        <!-- Product Section -->
+        <div class="row mb-5">
+            <div class="col-md-6">
+                <img id="productImage" src="" class="img-fluid rounded-4 shadow-sm w-100" alt="Product">
+            </div>
+            <div class="col-md-6 p-4">
+                <span id="productCategory" class="badge bg-secondary-subtle text-secondary mb-2">Category</span>
+                <h1 id="productName" class="display-5 fw-bold mb-3">Loading...</h1>
+                <h3 id="productPrice" class="text-primary fw-bold mb-4">$0.00</h3>
+                <p id="productDesc" class="lead text-muted mb-4">...</p>
+                <button class="btn btn-primary btn-lg rounded-pill px-5 gradient-btn" disabled>Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- AI Intelligence Module -->
+        <div class="card shadow-sm border-0 mb-5 overflow-hidden">
+            <div class="card-header bg-white p-4 border-bottom-0">
+                <div class="d-flex align-items-center">
+                    <span class="fs-4 me-2">🧠</span>
+                    <h4 class="mb-0 fw-bold">FeedUp Intelligence Analysis</h4>
+                </div>
+            </div>
+            <div class="card-body p-0">
+                <div class="row g-0">
+                    <!-- Risk Score -->
+                    <div class="col-md-4 p-4 border-end">
+                        <p class="text-uppercase small text-muted fw-bold mb-2">Risk Level</p>
+                        <div class="d-flex align-items-baseline">
+                            <h2 class="display-4 fw-bold mb-0" id="riskScore">--</h2>
+                            <span class="text-muted ms-2">/ 10</span>
+                        </div>
+                        <div class="progress mt-3" style="height: 6px;">
+                            <div class="progress-bar" id="riskBar" role="progressbar" style="width: 0%"></div>
+                        </div>
+                        <p id="riskLabel" class="mt-2 fw-medium text-muted">Calculating...</p>
+                    </div>
+
+                    <!-- Reliability -->
+                    <div class="col-md-4 p-4 border-end">
+                        <p class="text-uppercase small text-muted fw-bold mb-2">Reliability Score</p>
+                        <h2 class="display-4 fw-bold text-success mb-0" id="reliabilityScore">--%</h2>
+                        <p class="small text-muted mt-2">Based on consistent user feedback</p>
+                    </div>
+
+                    <!-- Summary -->
+                    <div class="col-md-4 p-4 bg-light">
+                        <p class="text-uppercase small text-muted fw-bold mb-2">AI Summary</p>
+                        <p id="aiSummary" class="text-dark">Analyzing reviews...</p>
+                        <div id="topicsContainer" class="mt-3"></div>
+
+                        <div id="insightsContainer" class="mt-3 border-top pt-3 d-none">
+                            <h6 class="fw-bold small mb-2">Key Insights:</h6>
+                            <div id="insightsList" class="d-flex flex-column gap-2"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Anomalies Footer -->
+            <div class="card-footer bg-warning-subtle p-3 border-0 d-none" id="anomalyFooter">
+                <div class="d-flex align-items-start text-warning-emphasis">
+                    <span class="me-2">⚠️</span>
+                    <div>
+                        <span class="fw-bold">Anomalies Detected:</span>
+                        <ul id="anomalyList" class="mb-0 ps-3 small"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Comprehensive Analysis 13-Point -->
+        <div id="compAnalysisContainer" class="d-none mb-5">
+            <h4 class="fw-bold mb-4">Deep Dive Analytics</h4>
+            <div class="row g-4" id="compAnalysisGrid">
+                <!-- Cards will be injected here -->
+            </div>
+        </div>
+
+        <!-- Reviews List -->
+        <!-- Write Review Section -->
+        <h4 class="fw-bold mb-4">Customer Reviews</h4>
+
+        <div class="card shadow-sm mb-4 border-0">
+            <div class="card-body">
+                <h5 class="card-title fw-bold mb-3">Write a Review</h5>
+                <form id="reviewForm">
+                    <div class="mb-3">
+                        <label class="form-label">Rating</label>
+                        <select class="form-select" id="reviewRating" required>
+                            <option value="5">★★★★★ (5/5)</option>
+                            <option value="4">★★★★☆ (4/5)</option>
+                            <option value="3">★★★☆☆ (3/5)</option>
+                            <option value="2">★★☆☆☆ (2/5)</option>
+                            <option value="1">★☆☆☆☆ (1/5)</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Review</label>
+                        <textarea class="form-control" id="reviewText" rows="3" placeholder="Share your experience..."
+                            required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary rounded-pill px-4">Submit Review</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="reviewsList" class="row"></div>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = urlParams.get('id');
+
+        async function init() {
+            if (!productId) return;
+
+            // Load Product
+            const prodRes = await fetch(`/api/v1/products/${productId}`);
+            const product = await prodRes.json();
+
+            document.getElementById('productName').textContent = product.name;
+            document.getElementById('productDesc').textContent = product.description;
+            document.getElementById('productPrice').textContent = `$${product.price}`;
+            document.getElementById('productCategory').textContent = product.category;
+            document.getElementById('productImage').src = product.image_url;
+
+            // Load Analysis
+            const analysisRes = await fetch(`/api/v1/products/${productId}/analysis`);
+            const data = await analysisRes.json();
+            renderAnalysis(data);
+
+            // Load Reviews (Raw)
+            const reviewsRes = await fetch(`/api/v1/products/${productId}/reviews`);
+            const reviews = await reviewsRes.json();
+            renderReviews(reviews);
+        }
+
+        function renderAnalysis(data) {
+            // Risk
+            // Prefer AI Risk Score if available
+            const risk = (data.ai_risk_score !== null && data.ai_risk_score !== undefined) ?
+                data.ai_risk_score :
+                data.risk_assessment.risk_score;
+
+            document.getElementById('riskScore').textContent = risk.toFixed(1);
+            const riskBar = document.getElementById('riskBar');
+            const percent = (risk / 10) * 100;
+            riskBar.style.width = `${percent}%`;
+
+            let label = "Low Risk";
+            if (risk < 3) {
+                riskBar.className = "progress-bar bg-success";
+                label = "Safe to buy (AI Verified)";
+            } else if (risk < 7) {
+                riskBar.className = "progress-bar bg-warning";
+                label = "Moderate Risk (AI Verified)";
+            } else {
+                riskBar.className = "progress-bar bg-danger";
+                label = "High Risk - Caution (AI Verified)";
+            }
+            document.getElementById('riskLabel').textContent = label;
+
+            // Reliability (Sentiment Ratio)
+            // If AI provided positive_ratio, use it as reliability/satisfaction
+            const reliability = (data.ai_positive_ratio !== null && data.ai_positive_ratio !== undefined) ?
+                data.ai_positive_ratio :
+                data.risk_assessment.reliability_score;
+
+            document.getElementById('reliabilityScore').textContent = `${reliability}%`;
+
+            // Summary
+            document.getElementById('aiSummary').textContent = data.ai_summary;
+
+            // Topics
+            const topicsContainer = document.getElementById('topicsContainer');
+            data.analysis.topics.forEach(t => {
+                topicsContainer.innerHTML += `<span class="badge bg-white text-primary border me-1 mb-1">${t.name}</span>`;
+            });
+
+            // Anomalies
+            if (data.anomalies.length > 0) {
+                const footer = document.getElementById('anomalyFooter');
+                footer.classList.remove('d-none');
+                const list = document.getElementById('anomalyList');
+                data.anomalies.forEach(a => {
+                    list.innerHTML += `<li>${a.reason}</li>`;
+                });
+            }
+
+            // Key Insights
+            if (data.key_insights && data.key_insights.length > 0) {
+                document.getElementById('insightsContainer').classList.remove('d-none');
+                const insightsList = document.getElementById('insightsList');
+                insightsList.innerHTML = data.key_insights.map(i => {
+                    const color = i.sentiment === 'Positive' ? 'success' : 'danger';
+                    return `
+                        <div class="d-flex align-items-center justify-content-between p-2 rounded bg-white border">
+                            <span class="small fw-semibold text-truncate" style="max-width: 70%;">${i.issue}</span>
+                            <span class="badge bg-${color}-subtle text-${color} border border-${color}-subtle rounded-pill">
+                                ${i.count} users
+                            </span>
+                        </div>
+                    `;
+                }).join('');
+            }
+            // Comprehensive Analysis
+            if (data.comprehensive_analysis) {
+                document.getElementById('compAnalysisContainer').classList.remove('d-none');
+                const grid = document.getElementById('compAnalysisGrid');
+                const comp = data.comprehensive_analysis;
+
+                const fields = [
+                    { key: 'sentiment_analysis', title: 'Sentiment Analysis', icon: '❤️' },
+                    { key: 'topic_modeling', title: 'Topic Modeling', icon: '🏷️' },
+                    { key: 'problem_frequency', title: 'Problem Frequency', icon: '📉' },
+                    { key: 'anomaly_detection', title: 'Anomaly Detection', icon: '🕵️' },
+                    { key: 'user_credibility', title: 'User Credibility', icon: '✅' },
+                    { key: 'time_series_analysis', title: 'Time Series', icon: '⏳' },
+                    { key: 'rating_distribution', title: 'Rating Distribution', icon: '📊' },
+                    { key: 'consistency_check', title: 'Consistency Check', icon: '⚖️' },
+                    { key: 'attribute_extraction', title: 'Attribute Extraction', icon: '🔍' },
+                    { key: 'user_segmentation', title: 'User Segmentation', icon: '👥' },
+                    { key: 'risk_scoring', title: 'Risk Scoring', icon: '⚠️' },
+                    { key: 'motivation_analysis', title: 'Motivation Analysis', icon: '💭' },
+                    { key: 'final_summary', title: 'Final AI Verdict', icon: '🧠', fullWidth: true }
+                ];
+
+                grid.innerHTML = fields.map(f => {
+                    const content = comp[f.key];
+                    const colClass = f.fullWidth ? 'col-12' : 'col-md-6 col-lg-4';
+                    const bgClass = f.fullWidth ? 'bg-primary-subtle border-primary' : 'bg-white';
+
+                    return `
+                        <div class="${colClass}">
+                            <div class="card h-100 shadow-sm border-0">
+                                <div class="card-body ${bgClass} rounded">
+                                    <h6 class="fw-bold text-uppercase text-muted small mb-2">
+                                        <span class="me-2 fs-5">${f.icon}</span> ${f.title}
+                                    </h6>
+                                    <p class="card-text small mb-0">${content}</p>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        function renderReviews(reviews) {
+            const container = document.getElementById('reviewsList');
+            container.innerHTML = reviews.map(r => `
+                <div class="col-md-6 mb-3">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="fw-bold">User ${r.user_id || 'Anon'}</span>
+                                <span class="text-warning">★ ${r.rating}</span>
+                            </div>
+                            <p class="text-muted small mb-0">"${r.text}"</p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('reviewForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const rating = parseInt(document.getElementById('reviewRating').value);
+            const text = document.getElementById('reviewText').value;
+
+            try {
+                const res = await fetch(`/api/v1/products/${productId}/reviews`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ rating, text, user_id: 'User-' + Math.floor(Math.random() * 1000) })
+                });
+
+                if (res.ok) {
+                    alert('Review submitted successfully!');
+                    document.getElementById('reviewText').value = '';
+                    // Reload reviews and analysis
+                    const reviewsRes = await fetch(`/api/v1/products/${productId}/reviews`);
+                    const reviews = await reviewsRes.json();
+                    renderReviews(reviews);
+
+                    // Trigger re-analysis (optional, may take time)
+                    const analysisRes = await fetch(`/api/v1/products/${productId}/analysis`);
+                    const data = await analysisRes.json();
+                    renderAnalysis(data);
+                } else {
+                    alert('Failed to submit review.');
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Error submitting review.');
+            }
+        });
+
+        init();
+    </script>
+</body>
+
+</html>
